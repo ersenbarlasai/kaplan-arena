@@ -43,7 +43,8 @@ function rnd01(){ try{ const a = new Uint32Array(1); crypto.getRandomValues(a); 
 function randKey(n){ try{ return Array.from(crypto.getRandomValues(new Uint8Array(n || 18)), b => (b % 36).toString(36)).join(''); }catch(e){ let s = ''; while (s.length < (n || 18)) s += Math.random().toString(36).slice(2); return s.slice(0, n || 18); } }
 function captainCodes(ids){ const used = new Set(), out = {}; for (const id of ids){ let c; do { c = String(1000 + rand(9000)); } while (used.has(c)); used.add(c); out[id] = c; } return out; }
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt = n => Number(n).toLocaleString('tr-TR',{maximumFractionDigits:3});
+/* Binlik ayırıcı yalnız 5+ hanede: yıllar ve 4 haneli sayılar "1995", "1665" yazılır (Türkçe yazım); 604.800, 3.263.011 noktalı. */
+const fmt = n => { const x = Number(n); return x.toLocaleString('tr-TR',{maximumFractionDigits:3, useGrouping:Math.abs(x) >= 10000}); };
 const numStr = v => typeof v === 'number' ? String(v).replace('.', ',') : String(v ?? '');
 const logoImg = (kind, cls, alt) => `<img class="logo ${cls||''}" src="${LOGO[kind]}" alt="${alt==null?'Kaplan Okulları':alt}" draggable="false">`;
 

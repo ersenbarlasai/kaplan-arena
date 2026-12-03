@@ -386,7 +386,8 @@ function vManage(){
   const list = S.questions[ui.tab];
   const nT = list.filter(q=>q.type==='tahmin').length, nD = list.length - nT;
   const isTie = ui.tab === 'tie';
-  const sumWarn = !isTie && (nT !== 5 || nD !== 5);
+  const perQ = S.settings.perRound || 10;
+  const sumWarn = !isTie && list.length < perQ;   // kural: her tur perRound (10) soru; bankada fazlası karışık sıradan seçilir
   const rows = list.length ? list.map((q,i)=>{
     const ans = q.type === 'ders' ? `Doğru: ${q.answer}) ${esc(q.options[LETTERS.indexOf(q.answer)])}` : `Cevap: ${fmt(q.answer)} ${esc(q.unit)}`;
     const acts = ui.confirm === 'del:'+q.id
@@ -402,7 +403,7 @@ function vManage(){
     <div class="page-h"><h2>Soru Yönetimi</h2></div>
     <div class="tabs" role="tablist">${TABS.map(t=>`<button role="tab" class="${ui.tab===t.key?'on':''}" data-act="tab" data-k="${t.key}">${t.name}<span class="ct">${S.questions[t.key].length}</span></button>`).join('')}</div>
     <div class="summary ${sumWarn?'warn':''}">${isTie ? `Eşitlik durumunda sırayla kullanılan yedek tahmin soruları. Şu an ${list.length} soru var.`
-      : `${nT} tahmin + ${nD} ders = ${list.length} soru${sumWarn?' · Önerilen: 5 tahmin + 5 ders':''}. Yeni yarışmada sorular karışık sırayla ve bir kez sorulur.`}${G().started && !G().finished && elim() ? ' Açık yarışma, başlangıçta alınan kopyayı kullanır; buradaki değişiklikler o yarışmayı kendiliğinden değiştirmez (eklemek için yarışma ekranında “Yeni Soruları Ekle”).' : ''}</div>
+      : `${nT} tahmin + ${nD} ders = ${list.length} soru${sumWarn?` · Her tur ${perQ} soru; bu etapta en az ${perQ} soru olmalı`:''}. Yeni yarışmada sorular karışık sırayla ve bir kez sorulur${list.length > perQ ? `; turda ${perQ} tanesi sorulur, kalanlar iptal yedeğidir` : ''}.`}${G().started && !G().finished && elim() ? ' Açık yarışma, başlangıçta alınan kopyayı kullanır; buradaki değişiklikler o yarışmayı kendiliğinden değiştirmez (eklemek için yarışma ekranında “Yeni Soruları Ekle”).' : ''}</div>
     <div class="qlist">${rows}</div>
     <div class="row">
       ${isTie ? '' : `<button class="btn primary" data-act="addQ" data-t="ders">+ Ders Sorusu</button>`}

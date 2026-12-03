@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-27T18:36:05.055Z",
+  "at": "2026-12-03T16:58:09.544Z",
   "results": [
     {
       "name": "menü: kural 6 → 4 → 2 → şampiyon, puan sıfırlama, joker yenileme, Risk ve ekran kuralı başlatmadan önce görünür",
@@ -54,7 +54,7 @@
     {
       "name": "Çift Puan yanlış → 0 (puan kaybı yok); Çifte Cevap ikisi de yanlış → −10",
       "ok": true,
-      "detail": "{\"qk\":\"s1_0_zqnbu7eo\",\"winners\":[2,3],\"delta\":{\"0\":0,\"1\":-10,\"2\":10,\"3\":10},\"jk\":{\"0\":\"x2\",\"1\":\"double\"},\"detail\":null,\"answer\":\"C\",\"at\":1795804493909.5}"
+      "detail": "{\"qk\":\"s1_0_wg4s8yd0\",\"winners\":[2,3],\"delta\":{\"0\":0,\"1\":-10,\"2\":10,\"3\":10},\"jk\":{\"0\":\"x2\",\"1\":\"double\"},\"detail\":null,\"answer\":\"C\",\"at\":1796317018441}"
     },
     {
       "name": "telefon: Çift Puan yanlışta “puan kaybettirmez” sonucu",
@@ -64,7 +64,7 @@
     {
       "name": "aynı turda ikinci Çift Puan reddedilir (“bu turda zaten kullanıldı”)",
       "ok": true,
-      "detail": "{\"t\":1795804495674,\"j\":\"x2\",\"why\":\"Bu joker bu turda zaten kullanıldı.\"}"
+      "detail": "{\"t\":1796317020190,\"j\":\"x2\",\"why\":\"Bu joker bu turda zaten kullanıldı.\"}"
     },
     {
       "name": "Orman puanları: A20 B10 C20 D20 E10 F0",
@@ -99,7 +99,7 @@
     {
       "name": "sahne yenilenince gösteri kaldığı yerden sürer (baştan değil)",
       "ok": true,
-      "detail": "{\"t0\":\"-3363ms\",\"done\":false}"
+      "detail": "{\"t0\":\"-3193ms\",\"done\":false}"
     },
     {
       "name": "gösteri otomatik soru açmaz / tura geçmez; yeniden bağlanan sahne sesi tekrar çalmaz",
@@ -194,12 +194,12 @@
     {
       "name": "şampiyonluk müziği gerçek dosyadan, döngüde, düşük seviyede",
       "ok": true,
-      "detail": "{\"src\":\"http://localhost:3094/assets/sinematik/sampiyon-muzik.m4a?v=1\",\"paused\":false,\"vol\":0.44000000000000006,\"loop\":true,\"t\":4.099153,\"px\":97,\"starts\":1,\"text\":\"ŞAMPİYON\\nTakım A\\n15 puan\\nBilgiyle ilerlediniz, birlikte kazandınız.\\nII\\nTakım C\\n0 puan\\nFinalist\\nTakım A\\n15 puan\\nŞampiyon\",\"pods\":2}"
+      "detail": "{\"src\":\"http://localhost:3094/assets/sinematik/sampiyon-muzik.m4a?v=1\",\"paused\":false,\"vol\":0.44000000000000006,\"loop\":true,\"t\":4.110123,\"px\":81,\"starts\":1,\"text\":\"ŞAMPİYON\\nTakım A\\n15 puan\\nBilgiyle ilerlediniz, birlikte kazandınız.\\nII\\nTakım C\\n0 puan\\nFinalist\\nTakım A\\n15 puan\\nŞampiyon\",\"pods\":2}"
     },
     {
       "name": "konfeti çiziliyor ve bir kez başladı",
       "ok": true,
-      "detail": "{\"px\":97,\"s\":1}"
+      "detail": "{\"px\":81,\"s\":1}"
     },
     {
       "name": "yeniden çizim konfetiyi yeniden başlatmaz",

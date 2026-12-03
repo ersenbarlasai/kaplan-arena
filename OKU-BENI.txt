@@ -230,6 +230,20 @@ YEDEĞİ YÜKLEME (yarışmayı yöneteceğiniz bilgisayarda):
   bütünüyle reddedilir; mevcut veriler değişmez. Yarışma sürerken yedek
   yüklemek o yarışmanın takımlarını değiştirmez.
 
+YARIŞMA SORULARI (sorular klasörü):
+  - "sorular\kaplan-arena-sorulari.json" yarışmanın soru dosyasıdır (fen.docx,
+    matematik.docx, turkce.docx belgelerinden hazırlandı; 46 soru). Her etapta
+    12 soru (5 şıklı + 7 tahmin, üç dersten karışık), Eşitlik (Yedek)
+    bölümünde 10 tahmin sorusu. Her turda 10'u karışık sırayla sorulur;
+    kalan 2'si iptal edilen sorunun yerine gelir.
+  - Yüklemek için yukarıdaki "YEDEĞİ YÜKLEME" adımlarında bu dosyayı seçin.
+    Takım listesi ve ayarlar değişmez (dosyada yalnız sorular var).
+  - GİZLİLİK: GitHub deposu herkese açıktır. "sorular" klasörü bu yüzden
+    GitHub'a ve canlı siteye GÖNDERİLMEZ (.gitignore, .vercelignore); okul ağı
+    sunucusu da .json/.docx dosyası vermez. Dosyayı yalnız USB bellekte ya da
+    kişisel Drive'da taşıyın, öğrencilerle paylaşmayın. Cevaplar telefonlara
+    yalnız soru sahnede açıklanınca gider.
+
 ÖNERİ: Soruları değiştirdikçe yeni yedek alın; yarışma günü yedek dosyasını
 yanınızda bulundurun (yönetim bilgisayarı değişirse ya da tarayıcı verisi
 silinirse 1 dakikada geri yüklenir).

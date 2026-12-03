@@ -5,3 +5,6 @@
 tasarim/ekran-goruntuleri/*.png
 tasarim/ekran-goruntuleri/uc-kampus/*.png
 tasarim/ekran-goruntuleri/eleme/*.png
+
+# Yarışma soruları ve cevapları (depo herkese açık; yalnız yerel/USB)
+sorular/

@@ -1,5 +1,5 @@
 {
-  "at": "2026-11-27T18:40:08.748Z",
+  "at": "2026-12-03T17:04:39.981Z",
   "results": [
     {
       "name": "ayarlar: üç takım (boşluk/virgül/satır temizliğiyle) kaydedilir",
@@ -79,12 +79,12 @@
     {
       "name": "sahne: ortak katılım; üç takım ve bu turda eleme olmadığı",
       "ok": true,
-      "detail": "Orman Geçidi\n1. Etap\nOrtak Katılım\n3 takım · puanlar 0’dan başlar · 10 soru · bu turda eleme yok · hepsi Kadim Kale’ye ilerler\nTELEFONLA KATIL\nlocalhost:3092/katil\nYARIŞMA KODU\n383 732\nKampüs A\nBekleniyor\nKampüs B\nBekleniyor\nKampüs C\nBekleniyor"
+      "detail": "Orman Geçidi\n1. Etap\nOrtak Katılım\n3 takım · puanlar 0’dan başlar · 10 soru · bu turda eleme yok · hepsi Kadim Kale’ye ilerler\nTELEFONLA KATIL\nlocalhost:3092/katil\nYARIŞMA KODU\n770 593\nKampüs A\nBekleniyor\nKampüs B\nBekleniyor\nKampüs C\nBekleniyor"
     },
     {
       "name": "sahne katılım: turnuva ifadeleri yok",
       "ok": true,
-      "detail": "Orman Geçidi\n1. Etap\nOrtak Katılım\n3 takım · puanlar 0’dan başlar · 10 soru · bu turda eleme yok · hepsi Kadim Kale’ye ilerler\nTELEFONLA KATIL\nlocalhost:3092/katil\nYARIŞMA KODU\n383 732\nKampüs A\nBekleniyor\nKampüs B\nBekleniyor\nKampüs C\nBekleniyor"
+      "detail": "Orman Geçidi\n1. Etap\nOrtak Katılım\n3 takım · puanlar 0’dan başlar · 10 soru · bu turda eleme yok · hepsi Kadim Kale’ye ilerler\nTELEFONLA KATIL\nlocalhost:3092/katil\nYARIŞMA KODU\n770 593\nKampüs A\nBekleniyor\nKampüs B\nBekleniyor\nKampüs C\nBekleniyor"
     },
     {
       "name": "telefon: önce kaptan giriş kodu, sonra kendi takım adına dokunma (kural 03)",
@@ -109,12 +109,12 @@
     {
       "name": "ortak süre: admin ve üç telefon aynı kalan süreyi görür (±1,5 sn)",
       "ok": true,
-      "detail": "[38095,38532,38094.5,38532]"
+      "detail": "[38029,38532,38029,38532]"
     },
     {
       "name": "ortak süre: üç telefon aynı sunucu bitiş anını alır",
       "ok": true,
-      "detail": "[1795804773698.5,1795804773698.5,1795804773698.5]"
+      "detail": "[1796317443866,1796317443866,1796317443866]"
     },
     {
       "name": "yabancı cihaz: doğrudan yazım, yanlış kod ve sahte oturum sunucuda reddedildi",
@@ -124,7 +124,7 @@
     {
       "name": "cevaplar doğru kampüse bağlı; yanlış cihazdan gelen cevap reddedildi",
       "ok": true,
-      "detail": "{\"0\":{\"v\":\"C\",\"t\":1795804736842},\"1\":{\"v\":\"C\",\"t\":1795804737372},\"2\":{\"v\":\"A\",\"t\":1795804737900}}"
+      "detail": "{\"0\":{\"v\":\"C\",\"t\":1796317407042},\"1\":{\"v\":\"C\",\"t\":1796317407574},\"2\":{\"v\":\"A\",\"t\":1796317408103}}"
     },
     {
       "name": "sahne: Doğru Bilenler gösterimi (A ve B)",
@@ -209,7 +209,7 @@
     {
       "name": "ayarlar (açık yarışma): değişikliğin açık yarışmayı etkilemediği belirtilir",
       "ok": true,
-      "detail": "Kaplan Arena\nYönetim paneli\nKod 383 732\nTelefon bağlantısı açık\nSahne bağlı · ses etkin\nSahne Ekranını Aç\nSes açık\nKarşılama\nAra Döngüsü\nAna Menü\nYarışma\nSoru Yönetimi\nAyarlar\nAyarlar\nYarışmanın adı\nTakımlar / sınıflar (her satıra bir ad; en az 3)\nBütün takımlar her turda birlikte yarışır; her turda puanlar sıfırlanır. 6 takım: 6 → 4 → 2 → şampiyon. 4 takım: 4 → 3 → 2. 3 takım: Orman’da eleme yok (3 → 3 → 2). Diğer sayılarda ilk turdan en az 3 (üçte ikisi) takım geçer. Değişiklik bir sonraki yen"
+      "detail": "Kaplan Arena\nYönetim paneli\nKod 770 593\nTelefon bağlantısı açık\nSahne bağlı · ses etkin\nSahne Ekranını Aç\nSes açık\nKarşılama\nAra Döngüsü\nAna Menü\nYarışma\nSoru Yönetimi\nAyarlar\nAyarlar\nYarışmanın adı\nTakımlar / sınıflar (her satıra bir ad; en az 3)\nBütün takımlar her turda birlikte yarışır; her turda puanlar sıfırlanır. 6 takım: 6 → 4 → 2 → şampiyon. 4 takım: 4 → 3 → 2. 3 takım: Orman’da eleme yok (3 → 3 → 2). Diğer sayılarda ilk turdan en az 3 (üçte ikisi) takım geçer. Değişiklik bir sonraki yen"
     },
     {
       "name": "açık yarışmada ayar değişikliği modu ve katılımcıları değiştirmez",
@@ -229,7 +229,7 @@
     {
       "name": "yeni turda üç takım da Çift Puan kullanabildi",
       "ok": true,
-      "detail": "{\"t1\":{\"double\":null,\"x2\":\"s2_0_gxnmnb18\",\"risk\":null,\"stake\":null},\"t2\":{\"double\":null,\"x2\":\"s2_0_gxnmnb18\",\"risk\":null,\"stake\":null},\"t3\":{\"double\":null,\"x2\":\"s2_0_gxnmnb18\",\"risk\":null,\"stake\":null}}"
+      "detail": "{\"t1\":{\"double\":null,\"x2\":\"s2_0_s7dkh9jb\",\"risk\":null,\"stake\":null},\"t2\":{\"double\":null,\"x2\":\"s2_0_s7dkh9jb\",\"risk\":null,\"stake\":null},\"t3\":{\"double\":null,\"x2\":\"s2_0_s7dkh9jb\",\"risk\":null,\"stake\":null}}"
     },
     {
       "name": "telefon B yeniden bağlandı: aynı takım ve gönderilmiş cevap korunur",
