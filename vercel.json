@@ -5,6 +5,11 @@
       "source": "/katil",
       "destination": "/kaplan-arena.html?katil",
       "permanent": false
+    },
+    {
+      "source": "/kurallar",
+      "destination": "/kurallar.html",
+      "permanent": false
     }
   ],
   "headers": [

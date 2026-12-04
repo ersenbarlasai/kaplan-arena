@@ -28,6 +28,13 @@ cevap kabulü durur, panelde uyarı çıkar. "Sahne Ekranını Aç" ile yeniden
 açın; aynı soru ve kalan süre gelir, devamı siz başlatırsınız ("Devam Et").
 Sahne olmadan sürdürmek için "Sahnesiz Devam" seçilebilir.
 
+KURAL KARTLARI (yarışma öncesi, projeksiyonda): 12 kartlık kural gösterisi
+https://kaplan-arena.vercel.app/kurallar adresinde (internetsiz: bu klasördeki
+kurallar.html dosyasına çift tıklayın). → / boşluk ileri, ← geri, F tam ekran;
+"#5" eki ile 5. karttan başlar. Sunucunun konuşma metinli kartları:
+KAPLAN-ARENA-KURAL-KARTLARI-SUNUCU.pdf; yedek slayt PDF'i:
+KAPLAN-ARENA-KURAL-KARTLARI-EKRAN.pdf.
+
 ========================================================================
 2) YARIŞMA AKIŞI (TAMAMEN SİZİN KONTROLÜNÜZDE)
 ========================================================================
