@@ -293,6 +293,8 @@ function stageModel(){
   const m = { title:S.settings.title, mode:g.started ? gameMode() : nextMode(), motion:reducedMotion(), evId:g.evId || 0, events:(g.events || []).slice(-10).map(e => ({ id:e.id, kind:e.kind })),
     sound:{ on:!!S.settings.sound, volume:S.settings.volume, stage:StageHost.soundStage() }, stage:{ key:st.key, name:st.name, place:st.place, img:st.img } };
   const present = ui.present || 'welcome';
+  // Kural kartları: yarışma başlamadan da açıkken de gösterilebilir (açık yarışma ACT.rules ile duraklatılır).
+  if (present === 'rules') return Object.assign(m, { screen:'rules', rule:{ i:RuleCards.clamp(ui.rule), n:RuleCards.count } });
   if (present === 'welcome' || (!g.started && present !== 'map')){
     return Object.assign(m, { screen:'welcome', credits:CREDITS, resume:g.started && !g.finished, cine:cineModel(), bgm:CINE.loop.src });
   }
@@ -508,6 +510,7 @@ function setScreen(s){
   ui.screen = s;
   if (s !== 'welcome') ui.cine = null;           // karşılamadan çıkınca sinematik durur
   if (s === 'welcome') ui.present = 'welcome';
+  else if (s === 'rules') ui.present = 'rules';
   else if (s === 'menu') ui.present = 'map';
   else if (s === 'game') ui.present = 'game';
   ui.confirm = null; ui.edit = null;

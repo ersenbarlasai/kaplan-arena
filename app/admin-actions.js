@@ -6,6 +6,16 @@ function cineStart(mode){
   else if (mode === 'opening' && reducedMotion()) toast('Hareketleri azaltma açık: sahnede açılış filmi yerine sabit karşılama gösterilir.', 5000);
   render(); pushStage();
 }
+/* Açık yarışmayı ara olarak duraklatır (karşılama, sinematik, kural kartları): süre ve cevap kabulü durur,
+   telefonlarda "Ara verildi" görünür. Devam yalnız ACT.begin ile. */
+function holdGame(){
+  const g = G();
+  if (g.started && !g.finished){
+    g.brk = true;
+    if (inQ() && g.phase === 'open' && g.clock){ C.pause(g, 'break', nowS()); C.pause(g, 'admin', nowS()); }
+    save();
+  }
+}
 function startShow(kind, dur){
   const g = G();
   g.show = { id:'sh' + ((g.evId || 0) + 1) + '_' + Math.round(nowS()), kind, at:Math.round(nowS()), dur, skip:false, stage:g.stage };
@@ -14,15 +24,12 @@ const ACT = {
   cancel(){ ui.confirm = null; render(); },
 
   /* ---- ekranlar ---- */
-  welcome(){
-    const g = G();
-    if (g.started && !g.finished){
-      g.brk = true;
-      if (inQ() && g.phase === 'open' && g.clock){ C.pause(g, 'break', nowS()); C.pause(g, 'admin', nowS()); }
-      save();
-    }
-    setScreen('welcome');
-  },
+  welcome(){ holdGame(); setScreen('welcome'); },
+  /* ---- kural kartları: sahnede tam ekran; karşılama gibi açık yarışmayı ara olarak duraklatır ("Yarışmaya Devam Et"
+     ile aynı soruya dönülür, süreyi admin başlatır). Kart sırası yalnız panelde tutulur (ui.rule). */
+  rules(){ holdGame(); if (ui.rule == null) ui.rule = 0; setScreen('rules'); },
+  ruleStep(d){ ui.rule = RuleCards.clamp((ui.rule || 0) + (+d.step || 0)); render(); },
+  ruleGo(d){ ui.rule = RuleCards.clamp(d.i); render(); },
   /* ---- sinematik: açılış filmi / ara döngüsü (ikisi de ekran değişene kadar döngüde). Aktif yarışmada ortak
      duraklatma kullanılır (süre ve cevap kabulü birlikte durur); döngü, Atla veya Durdur yarışmayı ilerletmez —
      devam yalnız admin eylemiyle. Film yokken karşılamada sahne ara müziğini çalar. */

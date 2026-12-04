@@ -27,6 +27,7 @@ function topBar(){
       <button class="btn small" data-act="toggleSound" aria-pressed="${S.settings.sound}">${S.settings.sound ? 'Ses açık' : 'Ses kapalı'}</button>
       <button class="btn small" data-act="welcome">Karşılama</button>
       <button class="btn small" data-act="cineLoop" title="Sahnede sakin ara döngüsü; aktif soru duraklatılır">Ara Döngüsü</button>
+      <button class="btn small" data-act="rules" title="Kural kartlarını sahnede göster; aktif soru duraklatılır" ${ui.screen === 'rules' ? 'aria-pressed="true"' : ''}>Kurallar</button>
       ${ui.screen !== 'menu' ? '<button class="btn small" data-act="menu">Ana Menü</button>' : ''}
       ${ui.screen === 'game' ? '' : (active ? '<button class="btn small" data-act="start">Yarışma</button>' : '')}
       <button class="btn small" data-act="manage">Soru Yönetimi</button>
@@ -65,8 +66,29 @@ function vWelcome(){
       <button class="btn" data-act="cineLoop" ${playing && c.mode === 'loop' ? 'aria-pressed="true"' : ''}>Ara Döngüsü</button>
       ${playing && c.mode === 'opening' ? '<button class="btn" data-act="cineSkip">Atla</button>' : ''}
       <button class="btn" data-act="cineStop" ${c ? '' : 'disabled'}>Durdur / Karşılamaya Dön</button>
+      <button class="btn" data-act="rules">Kuralları Göster</button>
       <span class="adm-note" id="cine-st" role="status">${esc(cineStatus())}</span>
     </div></div>`;
+}
+
+/* ---------- kural kartları ---------- */
+function vRules(){
+  const g = G(), active = g.started && !g.finished, i = RuleCards.clamp(ui.rule), n = RuleCards.count, c = RuleCards.CARDS[i];
+  const list = RuleCards.CARDS.map((x, k) => `<button class="btn small ${k === i ? 'gold' : ''}" data-act="ruleGo" data-i="${k}" ${k === i ? 'aria-current="true"' : ''}>${k + 1}. ${esc(x.title)}</button>`).join('');
+  return `${topBar()}<main class="adm-main adm-rules">
+    <div class="adm-col">${preview()}
+      <div class="adm-ctl" role="group" aria-label="Kural kartı kontrolleri">
+        <button class="btn big" data-act="ruleStep" data-step="-1" ${i === 0 ? 'disabled' : ''}>‹ Önceki</button>
+        <div class="adm-rules-pos"><b>Kart ${i + 1} / ${n}</b><small>${esc(c.title)}</small></div>
+        <button class="btn big primary" data-act="ruleStep" data-step="1" ${i === n - 1 ? 'disabled' : ''}>Sonraki ›</button>
+      </div>
+      <p class="adm-note">Sahnede kural kartı gösteriliyor. Klavye: → / ← ya da sunum kumandası (Page Down / Page Up).${active ? ' Yarışma duraklatıldı; süre ve cevaplar durdu, telefonlarda “Ara verildi” yazıyor.' : ''}</p>
+    </div>
+    <div class="adm-col">
+      <section class="panel adm-rules-notes"><h3>Sunucu metni</h3>${RuleCards.notes(i)}</section>
+      <section class="panel"><h3>Kartlar</h3><div class="adm-rules-list">${list}</div></section>
+      <div class="row"><button class="btn primary" data-act="begin">${active ? 'Yarışmaya Devam Et' : 'Yolculuğa Başla'}</button><button class="btn" data-act="welcome">Karşılama</button></div>
+    </div></main>`;
 }
 
 /* ---------- ana menü ---------- */
@@ -445,7 +467,7 @@ function render(){
   if (ui.screen === 'game' && LOCK.state === 'other') ui.screen = 'menu';
   const s = ui.screen;
   const focus = document.activeElement && document.activeElement.id, caret = focus && document.activeElement.selectionStart;
-  $app.innerHTML = (s === 'welcome' ? vWelcome() : s === 'menu' ? vMenu() : s === 'manage' ? `${topBar()}${vManage()}` : s === 'settings' ? vSettings() : vGame())
+  $app.innerHTML = (s === 'welcome' ? vWelcome() : s === 'rules' ? vRules() : s === 'menu' ? vMenu() : s === 'manage' ? `${topBar()}${vManage()}` : s === 'settings' ? vSettings() : vGame())
     + (ui.msg ? `<div class="toast" role="status">${esc(ui.msg)}</div>` : '');
   if (focus){ const el = document.getElementById(focus); if (el && el.tagName !== 'BUTTON'){ el.focus(); try{ if (caret != null) el.setSelectionRange(caret, caret); }catch(e){} } }
   document.body.classList.toggle('reduce-motion', reducedMotion());
@@ -491,6 +513,11 @@ function hostInit(){
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape' && (ui.edit || ui.confirm || ui.joinOpen)){ ui.edit = null; ui.confirm = null; ui.joinOpen = false; render(); }
+    // Kural kartları: ok tuşları ve sunum kumandası (Page Down/Up). Yazı alanındayken ya da onay açıkken dokunulmaz.
+    if (ui.screen === 'rules' && !ui.confirm && !e.altKey && !e.ctrlKey && !e.metaKey && !/^(INPUT|TEXTAREA|SELECT)$/.test((e.target && e.target.tagName) || '')){
+      const step = { ArrowRight:1, PageDown:1, ArrowLeft:-1, PageUp:-1 }[e.key];
+      if (step){ e.preventDefault(); ACT.ruleStep({ step }); }
+    }
   });
   setInterval(adminTick, 200);
   setInterval(() => { const g = G(); if (g.started && g.clock && g.clock.runAt != null){ g.clock.savedAt = nowS(); try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} } pushStage(); if (g.started && LOCK.state !== 'other') ctlSync(); }, 1000);

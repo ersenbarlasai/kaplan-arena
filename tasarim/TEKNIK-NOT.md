@@ -13,6 +13,7 @@ Kaynak: güncel `kaplan-arena.html` (joker eklentili, commit edilmemiş kullanı
 | `app/audio.js` | Web Audio ile çevrimdışı sahne sesleri. |
 | `app/main.js` | Admin, sahne ve telefon arayüzleri, ağ ve kalıcı veri. |
 | `app/style.css` | Tüm görünüm. |
+| `app/rules.js`, `app/rules.css` | Kural kartları (tek kaynak, UMD): sahnenin `rules` ekranı, admin "Kurallar" ekranı (sunucu metni) ve kök dizindeki `kurallar.html` gösterisi (canlıda `/kurallar`; sunucu/ekran PDF'leri buradan basılır). `tests/rules.test.js` kart değerlerini `core.js` kurallarıyla karşılaştırır. |
 | `assets/fonts/` | Yerel fontlar (woff2 + `fonts.css` gömülü kopya) ve OFL lisansları. |
 | `assets/img/`, `assets/arma/`, `assets/joker/` | Dağıtım varlıkları (kaynaklar `tasarim/varliklar` altında korunur). |
 | `tests/` | `node --test` birim testleri; `tests/e2e/` tarayıcı otomasyonu. |
