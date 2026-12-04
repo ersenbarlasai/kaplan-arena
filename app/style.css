@@ -721,3 +721,20 @@ body.mode-phone{background:linear-gradient(180deg,rgba(6,21,19,.72),rgba(6,21,19
 .ph-stakes .btn{min-width:64px;font-size:1.15rem}
 .adm-viols{border-left:4px solid #d9772b}
 .adm-viol{display:grid;grid-template-columns:28px minmax(0,1fr) auto auto;align-items:center;gap:8px;margin-top:8px}
+
+/* ---------- Kural kartları (app/rules.js, app/rules.css) ---------- */
+/* Sahne: kart 16:9 tuvali kaplar; pencere 16:9 değilse ortalanır, kenarlar siyah kalır. 1 tasarım pikseli = --u / 19.2. */
+.sgs-rules{background:#000}
+.sg-rules{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.sg-rules .rc{--rcu:calc(var(--u) / 19.2);flex:none}
+@media (prefers-reduced-motion:no-preference){.sgs-rules .rc{animation:rcIn .35s ease-out}}
+@keyframes rcIn{from{opacity:.25}to{opacity:1}}
+/* Panel */
+.adm-rules .adm-ctl{justify-content:space-between}
+.adm-rules-pos{display:flex;flex-direction:column;align-items:center;text-align:center;line-height:1.2}
+.adm-rules-pos b{font-family:var(--f-disp);color:var(--gold-hi);font-size:1.15rem}
+.adm-rules-pos small{color:var(--muted)}
+.adm-rules-notes .rc-say{font-family:var(--f-body);font-size:1.12rem;line-height:1.55}
+.adm-rules-notes ul{margin:0;padding-left:1.2em;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.adm-rules-notes .rc-tip{color:var(--muted);font-size:.9rem}
+.adm-rules-list{display:flex;flex-wrap:wrap;gap:6px}

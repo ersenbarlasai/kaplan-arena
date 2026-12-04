@@ -1,0 +1,59 @@
+/* Kaplan Arena — kural kartları (app/rules.js). 1920×1080 tasarım tuvali: .rc içinde 1em = 10 tasarım pikseli.
+   Boyut --rcu ile verilir (1 tasarım pikselinin gerçek ölçüsü): sahnede var(--u)/19.2, kurallar.html'de pencereye göre,
+   baskıda kâğıda göre. Bütün sınıflar rc- önekli; uygulamanın genel stilleriyle çakışmaz. */
+.rc{--rcu:calc(100vw / 1920);--rc-bg:#0d211b;--rc-gold:#e3b95b;--rc-gold2:#f4d98f;--rc-cream:#f5edd9;--rc-muted:#c5bba3;--rc-red:#e0604f;--rc-green:#7fc29b;
+  position:relative;width:192em;height:108em;font-size:calc(10 * var(--rcu));overflow:hidden;color:var(--rc-cream);line-height:1.5;text-align:left;
+  font-family:'Alegreya Sans','Segoe UI',sans-serif;background:var(--rc-bg) center/cover no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.rc *{box-sizing:border-box;margin:0}
+.rc::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(8,22,18,.96) 0%,rgba(8,22,18,.88) 45%,rgba(8,22,18,.62) 100%)}
+.rc.rc-dim::before{background:linear-gradient(180deg,rgba(8,22,18,.55),rgba(8,22,18,.9))}
+.rc-in{position:absolute;inset:9em 12em 10em;display:flex;flex-direction:column}
+.rc-frame{position:absolute;inset:3em;border:.25em solid rgba(227,185,91,.45);border-radius:1.2em;pointer-events:none}
+.rc-kick{font-size:2.6em;letter-spacing:.22em;text-transform:uppercase;color:var(--rc-gold);font-weight:700}
+.rc-num{display:inline-block;border:.08em solid var(--rc-gold);border-radius:.4em;padding:0 .35em;margin-right:.5em}
+.rc-h{font-family:'Cinzel',Georgia,serif;font-weight:700;font-size:8.4em;line-height:1.05;margin:.25em 0 .2em;color:#fff}
+.rc-h em{font-style:normal;color:var(--rc-gold2)}
+.rc-lead{font-family:'Alegreya',Georgia,serif;font-size:3.8em;line-height:1.3;color:var(--rc-muted);max-width:34em}
+.rc-lead b{color:var(--rc-gold2)}
+.rc-grow{flex:1;display:flex;align-items:center}
+.rc-grow .rc-lead b{color:var(--rc-cream)}
+.rc-row{display:flex;gap:3.5em;width:100%;align-items:stretch}
+.rc-tile{flex:1;background:rgba(255,255,255,.06);border:.2em solid rgba(227,185,91,.35);border-radius:1.6em;padding:3.2em 3.4em}
+.rc-big{font-family:'Cinzel',serif;font-weight:800;font-size:9em;line-height:1;color:var(--rc-gold2)}
+.rc-t{font-family:'Cinzel',serif;font-size:4.4em;color:#fff;margin:.35em 0 .2em;font-weight:700;line-height:1.2}
+.rc-d{font-size:4em;line-height:1.3;color:var(--rc-muted)}
+.rc-d b{color:var(--rc-cream)}
+.rc-arena{flex:1;border-radius:1.6em;overflow:hidden;border:.2em solid rgba(227,185,91,.45);background:rgba(0,0,0,.35);display:flex;flex-direction:column}
+.rc-img{height:26em;background:center/cover}
+.rc-b{padding:2.6em 3em 3em}
+.rc-arena .rc-t{font-size:4em;margin:0}
+.rc-arena .rc-d{font-size:3.4em;margin-top:.2em}
+.rc-go{font-size:3.4em;font-weight:800;color:var(--rc-gold2);margin-top:.6em}
+.rc-arrow{align-self:center;font-size:7em;color:var(--rc-gold)}
+.rc-zero{font-family:'Cinzel',serif;font-weight:900;font-size:44em;line-height:.8;color:var(--rc-gold2);text-shadow:0 0 .08em rgba(227,185,91,.5)}
+.rc-steps{display:flex;gap:3em;width:100%}
+.rc-step{flex:1;text-align:center;background:rgba(255,255,255,.06);border:.2em solid rgba(227,185,91,.35);border-radius:1.6em;padding:4em 3em}
+.rc-step svg{width:16em;height:16em}
+.rc-n{font-family:'Cinzel',serif;font-size:3em;color:var(--rc-gold);font-weight:800;margin-top:1em}
+.rc-step .rc-t{font-family:'Alegreya Sans',sans-serif;font-size:4.6em;font-weight:800;line-height:1.15;margin-top:.2em}
+.rc-step .rc-d{font-size:3.6em;margin-top:.4em;line-height:1.25}
+.rc-btn{display:inline-flex;align-items:center;font-size:4.6em;font-weight:800;letter-spacing:.06em;background:var(--rc-gold);color:#1b1408;padding:.45em 1.3em;border-radius:.35em;box-shadow:0 .15em 0 #8a6420}
+.rc-jk{display:flex;gap:3.4em;align-items:flex-start}
+.rc-jk img{width:16em;height:16em;flex:none}
+.rc-score{font-family:'Cinzel',serif;font-weight:800}
+.rc-plus{color:var(--rc-green)}.rc-minus{color:var(--rc-red)}.rc-zeroc{color:var(--rc-muted)}
+.rc-res{display:flex;gap:2.4em;margin-top:1.4em}
+.rc-res div{white-space:nowrap;font-size:3.5em;background:rgba(0,0,0,.3);border-radius:.5em;padding:.35em .7em}
+.rc-chips{display:flex;gap:3em}
+.rc-chip{width:20em;height:20em;border-radius:50%;border:.5em solid var(--rc-gold);display:flex;align-items:center;justify-content:center;flex-direction:column;
+  font-family:'Cinzel',serif;font-weight:900;color:var(--rc-gold2);background:radial-gradient(circle,rgba(227,185,91,.22),rgba(0,0,0,.25))}
+.rc-chip b{font-size:8em;line-height:1}
+.rc-chip span{font-size:2.6em;color:var(--rc-muted);font-family:'Alegreya Sans',sans-serif;font-weight:700}
+.rc-danger .rc-frame{border-color:rgba(224,96,79,.75)}
+.rc-danger .rc-kick{color:var(--rc-red)}
+.rc-danger .rc-num{border-color:var(--rc-red)}
+.rc-flow{display:flex;align-items:center;gap:2.6em;width:100%}
+.rc-flow .rc-tile{text-align:center}
+.rc-flow svg{width:13em;height:13em}
+.rc-flow .rc-red{border-color:var(--rc-red);background:rgba(224,96,79,.14)}
+.rc-flow .rc-red .rc-t{color:#ffb3a8}

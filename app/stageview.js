@@ -208,6 +208,9 @@ const StageView = (() => {
       <div class="sg-podium">${col(p[1], 'p2')}${col(p[0], 'p1')}${col(p[2], 'p3')}</div></div>
       <canvas class="sg-confetti" data-confetti></canvas>`;
   };
+  /* Kural kartları (app/rules.js): admin "Kurallar" ekranında sahnede tam ekran gösterilir; içerik sabittir. */
+  S.rules = (m) => `<div class="sg-rules">${typeof RuleCards !== 'undefined' ? RuleCards.card(m.rule ? m.rule.i : 0) : ''}</div>`;
+
   S.ended = (m) => `${bg(m.stage ? m.stage.img : 'arena')}<div class="sg-dim"></div><div class="sg-frame">
       <header class="sg-head"><h2 class="sg-h">Yarışma Sona Erdi</h2><span>Katılan tüm ${N(m).dat} teşekkürler!</span></header>
       ${(m.board || []).length ? board(m.board) : ''}</div>`;
