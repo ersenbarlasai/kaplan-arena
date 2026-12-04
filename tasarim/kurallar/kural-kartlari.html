@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kaplan Arenası · Kural Kartları</title>
+<link rel="stylesheet" href="../../assets/fonts/fonts-files.css">
+<style>
+/* Kart tasarımı 1920×1080 birimlik bir tuval üzerine kurulu: 1em = 10 tasarım pikseli.
+   Ekranda kart pencereye sığar; baskıda --u kâğıt genişliğine göre ayarlanır. */
+:root { --u: min(calc(100vw / 1920), calc(100vh / 1080));
+        --bg:#0d211b; --gold:#e3b95b; --gold2:#f4d98f; --cream:#f5edd9; --muted:#c5bba3; --red:#e0604f; --green:#7fc29b; }
+* { box-sizing:border-box; }
+html, body { margin:0; height:100%; background:#000; }
+body { font-family:'Alegreya Sans','Segoe UI',sans-serif; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+
+.deck { position:fixed; inset:0; display:flex; align-items:center; justify-content:center; }
+.s { display:none; }
+.s.on { display:block; }
+.notes { display:none; }
+
+.card { position:relative; width:192em; height:108em; font-size:calc(10 * var(--u)); overflow:hidden; color:var(--cream);
+        background:var(--bg) center/cover no-repeat; }
+.card::before { content:''; position:absolute; inset:0; background:linear-gradient(100deg, rgba(8,22,18,.96) 0%, rgba(8,22,18,.88) 45%, rgba(8,22,18,.62) 100%); }
+.card.dim::before { background:linear-gradient(180deg, rgba(8,22,18,.55), rgba(8,22,18,.9)); }
+.card > .in { position:absolute; inset:9em 12em 10em; display:flex; flex-direction:column; }
+.card .frame { position:absolute; inset:3em; border:.25em solid rgba(227,185,91,.45); border-radius:1.2em; pointer-events:none; }
+.kick { font-size:2.6em; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); font-weight:700; }
+.kick .num { display:inline-block; border:.08em solid var(--gold); border-radius:.4em; padding:0 .35em; margin-right:.5em; }
+h1 { font-family:'Cinzel',Georgia,serif; font-weight:700; font-size:8.4em; line-height:1.05; margin:.25em 0 .2em; color:#fff; }
+h1 em { font-style:normal; color:var(--gold2); }
+.lead { font-family:'Alegreya',Georgia,serif; font-size:3.8em; line-height:1.3; color:var(--muted); margin:0; max-width:34em; }
+.grow { flex:1; display:flex; align-items:center; }
+.foot { position:absolute; left:12em; right:12em; bottom:5em; display:flex; justify-content:space-between; font-size:2.2em; color:rgba(245,237,217,.55); letter-spacing:.08em; }
+.foot b { font-family:'Cinzel',serif; color:rgba(227,185,91,.8); font-weight:700; }
+
+/* bileşenler */
+.row { display:flex; gap:3.5em; width:100%; align-items:stretch; }
+.tile { flex:1; background:rgba(255,255,255,.06); border:.2em solid rgba(227,185,91,.35); border-radius:1.6em; padding:3.2em 3.4em; }
+.tile .big { font-family:'Cinzel',serif; font-weight:800; font-size:9em; line-height:1; color:var(--gold2); }
+.tile .t { font-family:'Cinzel',serif; font-size:4.4em; color:#fff; margin:.35em 0 .2em; font-weight:700; }
+.tile .d { font-size:4em; line-height:1.3; color:var(--muted); }
+.tile .d b { color:var(--cream); }
+.pill { display:inline-block; font-size:2.6em; font-weight:800; padding:.2em .8em; border-radius:2em; background:var(--gold); color:#1b1408; margin-top:.8em; }
+
+.arena { flex:1; border-radius:1.6em; overflow:hidden; border:.2em solid rgba(227,185,91,.45); background:rgba(0,0,0,.35); display:flex; flex-direction:column; }
+.arena .img { height:26em; background:center/cover; }
+.arena .b { padding:2.6em 3em 3em; }
+.arena .t { font-family:'Cinzel',serif; font-size:4em; font-weight:700; color:#fff; }
+.arena .d { font-size:3.4em; color:var(--muted); margin-top:.2em; }
+.arena .go { font-size:3.4em; font-weight:800; color:var(--gold2); margin-top:.6em; }
+.arrow { align-self:center; font-size:7em; color:var(--gold); }
+
+.zero { font-family:'Cinzel',serif; font-weight:900; font-size:44em; line-height:.8; color:var(--gold2); text-shadow:0 0 .08em rgba(227,185,91,.5); }
+
+.steps { display:flex; gap:3em; width:100%; }
+.step { flex:1; text-align:center; background:rgba(255,255,255,.06); border:.2em solid rgba(227,185,91,.35); border-radius:1.6em; padding:4em 3em; }
+.step svg { width:16em; height:16em; }
+.step .n { font-family:'Cinzel',serif; font-size:3em; color:var(--gold); font-weight:800; margin-top:1em; }
+.step .t { font-size:4.6em; font-weight:800; color:#fff; line-height:1.15; margin-top:.2em; }
+.step .d { font-size:3.6em; color:var(--muted); margin-top:.4em; line-height:1.25; }
+
+.btn { display:inline-flex; align-items:center; gap:.5em; font-size:4.6em; font-weight:800; letter-spacing:.06em; background:var(--gold); color:#1b1408; padding:.45em 1.3em; border-radius:.35em; box-shadow:0 .15em 0 #8a6420; }
+.warnline { font-size:4em; font-weight:800; color:var(--gold2); }
+
+.jk { display:flex; gap:3.4em; align-items:flex-start; }
+.jk img { width:16em; height:16em; flex:none; }
+.score { font-family:'Cinzel',serif; font-weight:800; }
+.plus { color:var(--green); } .minus { color:var(--red); } .zeroc { color:var(--muted); }
+.res { display:flex; gap:2.4em; margin-top:1.4em; }
+.res div { white-space:nowrap; font-size:3.5em; background:rgba(0,0,0,.3); border-radius:.5em; padding:.35em .7em; }
+.chips { display:flex; gap:3em; }
+.chip { width:20em; height:20em; border-radius:50%; border:.5em solid var(--gold); display:flex; align-items:center; justify-content:center; flex-direction:column;
+        font-family:'Cinzel',serif; font-weight:900; font-size:1em; color:var(--gold2); background:radial-gradient(circle, rgba(227,185,91,.22), rgba(0,0,0,.25)); }
+.chip b { font-size:8em; line-height:1; } .chip span { font-size:2.6em; color:var(--muted); font-family:'Alegreya Sans',sans-serif; font-weight:700; }
+
+.danger .frame { border-color:rgba(224,96,79,.75); }
+.danger .kick { color:var(--red); } .danger .kick .num { border-color:var(--red); }
+.flow { display:flex; align-items:center; gap:2.6em; width:100%; }
+.flow .tile { text-align:center; }
+.flow .tile.red { border-color:var(--red); background:rgba(224,96,79,.14); }
+.flow .tile.red .t { color:#ffb3a8; }
+.flow svg { width:13em; height:13em; }
+
+.dots { position:fixed; bottom:1.2vh; left:0; right:0; display:flex; gap:.6vh; justify-content:center; z-index:5; opacity:.0; transition:opacity .3s; }
+body:hover .dots { opacity:.8; }
+.dots i { width:1vh; height:1vh; border-radius:50%; background:#666; cursor:pointer; }
+.dots i.on { background:var(--gold); }
+.hint { position:fixed; top:1.2vh; right:1.5vh; color:#888; font:1.6vh 'Alegreya Sans',sans-serif; opacity:0; transition:opacity .3s; z-index:5; }
+body:hover .hint { opacity:.8; }
+
+/* ---------- Baskı: sunucu kartları (A4 dikey, kart + konuşma metni) ---------- */
+@page sunucu { size:A4 portrait; margin:12mm 14mm 12mm; }
+@page ekran { size:297mm 167.0625mm; margin:0; }
+@media print {
+  html, body { height:auto; background:#fff; }
+  .deck { position:static; display:block; }
+  .dots, .hint { display:none !important; }
+  .s { display:block !important; break-after:page; }
+  .s:last-child { break-after:auto; }
+  body.ekran .s { page:ekran; }
+  body.ekran .card { --u: calc(297mm / 1920); }
+  body.sunucu .s { page:sunucu; }
+  body.sunucu .card { --u: calc(182mm / 1920); border-radius:2.4em; }
+  body.sunucu .notes { display:block; margin-top:7mm; color:#1d2a27; font-family:'Alegreya Sans','Segoe UI',sans-serif; }
+  .notes .h { display:flex; justify-content:space-between; align-items:baseline; border-bottom:1.5px solid #a8791f; padding-bottom:1.5mm; margin-bottom:3mm; }
+  .notes .h b { font-family:'Cinzel',serif; color:#1f4d3f; font-size:13pt; }
+  .notes .h span { color:#5b6b67; font-size:10pt; letter-spacing:.06em; }
+  .notes p { font-family:'Alegreya',Georgia,serif; font-size:14.5pt; line-height:1.5; margin:0 0 3mm; }
+  .notes p.say::before { content:'“'; color:#a8791f; font-weight:700; }
+  .notes p.say::after { content:'”'; color:#a8791f; font-weight:700; }
+  .notes ul { margin:2mm 0 0; padding-left:5mm; font-size:11.5pt; line-height:1.45; color:#33433f; }
+  .notes ul li::marker { color:#a8791f; }
+  .notes .tip { font-size:10.5pt; color:#5b6b67; font-family:'Alegreya Sans',sans-serif; margin-top:2mm; }
+}
+</style>
+</head>
+<body>
+<div class="deck" id="deck">
+
+<!-- 1 · Kapak -->
+<section class="s">
+  <div class="card dim" style="background-image:url(../../assets/img/karsilama.webp)"><div class="frame"></div>
+    <div class="in" style="justify-content:flex-end;padding-bottom:4em">
+      <div class="kick">Kaplan Okulları Yapay Zekâ Kulübü sunar</div>
+      <h1 style="font-size:12em">Kaplan Arenası</h1>
+      <p class="lead" style="color:var(--gold2);font-size:5em">Tahmin Yarışması · Oyun Kuralları</p>
+      <p class="lead" style="margin-top:.6em">3 arena · 6 takım · 1 şampiyon</p>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>Açılış</b><span>KART 1 / 12</span></div>
+    <p class="say">Hoş geldiniz! Kaplan Arenası Tahmin Yarışması'na başlıyoruz. Bilgi, tahmin gücü, strateji ve takım ruhunun buluştuğu bu mücadelede üç arena, altı takım ve tek bir şampiyon var. Başlamadan önce kuralları birlikte inceleyelim.</p>
+    <p class="tip">Kartlar arasında geçiş: → / boşluk ileri, ← geri, F tam ekran.</p>
+  </div>
+</section>
+
+<!-- 2 · Arenalar -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/orman.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">01</span>Arenalar ve eleme</div>
+      <h1>Üç arena, <em>tek şampiyon</em></h1>
+      <div class="grow"><div class="row">
+        <div class="arena"><div class="img" style="background-image:url(../../assets/img/orman.webp)"></div><div class="b">
+          <div class="t">Orman Geçidi</div><div class="d">1. tur · 6 takım · 10 soru</div><div class="go">İlk 4 takım yükselir</div></div></div>
+        <div class="arrow">›</div>
+        <div class="arena"><div class="img" style="background-image:url(../../assets/img/kale.webp)"></div><div class="b">
+          <div class="t">Kadim Kale</div><div class="d">2. tur · 4 takım · 10 soru</div><div class="go">İlk 2 takım finale</div></div></div>
+        <div class="arrow">›</div>
+        <div class="arena"><div class="img" style="background-image:url(../../assets/img/arena.webp)"></div><div class="b">
+          <div class="t">Kaplan Arenası</div><div class="d">Büyük Final · 2 takım · 10 soru</div><div class="go">Galip şampiyon olur</div></div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>01 · Arenalar ve Eleme Sistemi</b><span>KART 2 / 12</span></div>
+    <p class="say">Yarışma üç turdan oluşuyor. İlk tur Orman Geçidi: altı takım on soruyu yanıtlıyor ve en yüksek puanı alan dört takım Kadim Kale'ye yükseliyor. Kadim Kale'de dört takım yine on soru yanıtlıyor; en yüksek puanı alan iki takım Büyük Final'e çıkıyor. Kaplan Arenası'ndaki finalin galibi, Kaplan Arenası Şampiyonu oluyor.</p>
+    <ul><li>Her turda bütün takımlar aynı soruları aynı anda yanıtlar.</li><li>Elenen takım sonraki turlarda yarışamaz.</li></ul>
+  </div>
+</section>
+
+<!-- 3 · Puan sıfırlama -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/kale.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">01</span>Önemli</div>
+      <div class="grow" style="gap:8em">
+        <div class="zero">0</div>
+        <div>
+          <h1 style="font-size:9em">Her turda puanlar <em>sıfırlanır</em></h1>
+          <p class="lead">Önceki turun puanı sonraki tura aktarılmaz. Kadim Kale ve Büyük Final 0 puanla başlar; yükselmeyi yalnız <b style="color:var(--cream)">o turun puanı</b> belirler.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>01 · Puanlar her turda sıfırlanır</b><span>KART 3 / 12</span></div>
+    <p class="say">Çok önemli bir kural: her yeni turda puanlar sıfırlanıyor. Orman Geçidi'nde kaç puan alırsanız alın, Kadim Kale'ye sıfır puanla başlıyorsunuz. Finale çıkan iki takım da yeniden sıfırdan başlıyor. Yani her tur yepyeni bir mücadele!</p>
+  </div>
+</section>
+
+<!-- 4 · Takım -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/orman.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">02</span>Takım kuralları</div>
+      <h1>3 öğrenci, <em>1 kaptan</em></h1>
+      <div class="grow"><div class="row">
+        <div class="tile"><div class="big">3</div><div class="t">Öğrenci</div><div class="d">Her takım 3 öğrenciden oluşur. Takım üyeleri soruları <b>birlikte</b> değerlendirebilir.</div></div>
+        <div class="tile"><div class="big">1</div><div class="t">Kaptan</div><div class="d">Her takım 1 kaptan belirler. Cevapları sisteme <b>yalnız kaptan</b> gönderir.</div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>02 · Takım Kuralları</b><span>KART 4 / 12</span></div>
+    <p class="say">Her takım üç öğrenciden oluşuyor ve bir kaptan belirliyor. Soruları takımca birlikte düşünebilirsiniz, ama cevabı sisteme yalnızca kaptan, kendi telefonundan gönderiyor.</p>
+  </div>
+</section>
+
+<!-- 5 · Giriş -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/kale.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">03</span>Yarışmaya giriş</div>
+      <h1>Kaptanlar <em>nasıl bağlanır?</em></h1>
+      <div class="grow"><div class="steps">
+        <div class="step">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#e3b95b" stroke-width="3.5"><rect x="6" y="6" width="20" height="20" rx="2"/><rect x="38" y="6" width="20" height="20" rx="2"/><rect x="6" y="38" width="20" height="20" rx="2"/><rect x="13" y="13" width="6" height="6" fill="#e3b95b"/><rect x="45" y="13" width="6" height="6" fill="#e3b95b"/><rect x="13" y="45" width="6" height="6" fill="#e3b95b"/><path d="M38 38h8v8M54 38v20H38M46 54v-2"/></svg>
+          <div class="n">1</div><div class="t">QR kodu okut</div><div class="d">Ekrandaki QR kodla yarışma sistemine ulaşın.</div></div>
+        <div class="step">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#e3b95b" stroke-width="3.5"><circle cx="20" cy="32" r="11"/><circle cx="20" cy="32" r="3" fill="#e3b95b"/><path d="M31 32h26M49 32v9M57 32v7"/></svg>
+          <div class="n">2</div><div class="t">Kaptan kodunu gir</div><div class="d">Size özel 4 haneli kaptan giriş kodu. Kimseyle paylaşmayın.</div></div>
+        <div class="step">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#e3b95b" stroke-width="3.5"><path d="M14 8v50"/><path d="M14 10h34l-7 9 7 9H14" fill="rgba(227,185,91,.25)"/><path d="M30 46l6 6 12-14"/></svg>
+          <div class="n">3</div><div class="t">Kendi takımına dokun</div><div class="d">Takım seçim ekranında <b>mutlaka kendi takım adınıza</b> dokunun.</div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>03 · Yarışmaya Giriş</b><span>KART 5 / 12</span></div>
+    <p class="say">Kaptanlar önce ekrandaki QR kodu telefonlarıyla okutuyor. Sonra kendilerine verilen özel kaptan giriş kodunu giriyor. Son olarak takım seçim ekranında mutlaka kendi takımlarının adına dokunuyorlar. Kod başka bir takıma aitse sistem girişi kabul etmiyor.</p>
+    <ul><li>Her takıma tek telefon bağlanır. Telefon bozulursa sunucu sıfırlar; yeni telefon aynı kodla bağlanır.</li><li>Kaptan kodları bu aşamada her kaptana ayrı ayrı verilir.</li></ul>
+  </div>
+</section>
+
+<!-- 6 · Süre ve gönderme -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/arena.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">04</span>Sorular ve süre</div>
+      <h1>Her tur <em>10 soru</em>, her soru <em>45 saniye</em></h1>
+      <div class="grow"><div class="row" style="align-items:center">
+        <div class="tile" style="flex:1.1">
+          <div class="t" style="margin-top:0">Seçeneği işaretlemek yetmez!</div>
+          <div class="d" style="margin:.6em 0 1.2em">Süre bitmeden mutlaka bu düğmeye basın:</div>
+          <div class="btn">CEVABI GÖNDER</div>
+        </div>
+        <div class="tile">
+          <div class="d"><b>Süre bitene kadar</b> cevabınızı değiştirip yeniden gönderebilirsiniz.</div>
+          <div class="d" style="margin-top:.8em">Geçerli olan, <b>son gönderdiğiniz</b> cevaptır.</div>
+          <div class="d" style="margin-top:.8em">Süre bitince cevaplar <b>kilitlenir</b>.</div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>04 · Sorular ve Süre</b><span>KART 6 / 12</span></div>
+    <p class="say">Her turda on soru var ve her soru için kırk beş saniyeniz olacak. Dikkat: cevabı işaretlemek yetmiyor! Süre bitmeden mutlaka "Cevabı Gönder" düğmesine basmalısınız. Süre bitene kadar fikrinizi değiştirip yeniden gönderebilirsiniz; geçerli olan son gönderdiğiniz cevap.</p>
+    <ul><li>Soru büyük ekranda ve telefonlarda aynı anda açılır.</li><li>Ekranda “Gönderilemedi” yazarsa bağlantıyı kontrol edip yeniden gönderin.</li></ul>
+  </div>
+</section>
+
+<!-- 7 · Puanlama -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/orman.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">04</span>Puanlama</div>
+      <h1>Puanlar nasıl <em>kazanılır?</em></h1>
+      <div class="grow"><div class="row">
+        <div class="tile">
+          <div class="t" style="margin-top:0">Şıklı sorular</div>
+          <div class="d" style="margin-top:.8em">Doğru cevap <span class="score plus">+10</span></div>
+          <div class="d" style="margin-top:.4em">Yanlış cevap <span class="score zeroc">0</span></div>
+          <div class="d" style="margin-top:1em;font-size:3.2em">Joker kullanılan sorular hariç</div>
+        </div>
+        <div class="tile" style="flex:1.3">
+          <div class="t" style="margin-top:0">Sayısal tahmin soruları</div>
+          <div class="d" style="margin-top:.5em">Yıl, uzunluk, mesafe gibi sorularda tahmininizi sayı olarak girin.</div>
+          <div class="d" style="margin-top:.6em">Gerçek değere <b>en yakın</b> takım <span class="score plus">+10</span></div>
+          <div class="d" style="margin-top:.4em">Eşit yakın tahminlerin <b>her biri</b> <span class="score plus">+10</span></div>
+          <div class="d" style="margin-top:.4em">Diğer takımlar <span class="score zeroc">0</span></div>
+        </div>
+      </div></div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>04 · Puanlama</b><span>KART 7 / 12</span></div>
+    <p class="say">İki tür soru var. Şıklı sorularda doğru cevap on puan, yanlış cevap sıfır puan; yani joker kullanmadıysanız yanlış cevabın cezası yok. Sayısal tahmin sorularında yıl, uzunluk, mesafe gibi bir sayıyı tahmin ediyorsunuz. Gerçek değere en yakın tahmini yapan takım on puan kazanıyor. İki ya da daha fazla takım aynı ölçüde yakınsa her biri on puan alıyor.</p>
+  </div>
+</section>
+
+<!-- 8 · Jokerler -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/kale.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">05</span>Joker hakları</div>
+      <h1>İki joker, <em>her turda yeniden</em></h1>
+      <div class="grow"><div class="row">
+        <div class="tile jk"><img src="../../assets/joker/joker-cift-cevap.svg" alt=""><div>
+          <div class="t" style="margin-top:0">Çifte Cevap</div>
+          <div class="d">Yalnız şıklı soruda. Jokere dokunun, <b>iki cevap</b> işaretleyip gönderin.</div>
+          <div class="res"><div>Biri doğru <span class="score plus">+10</span></div><div>İkisi yanlış <span class="score minus">−10</span></div></div></div></div>
+        <div class="tile jk"><img src="../../assets/joker/joker-cifte-puan.svg" alt=""><div>
+          <div class="t" style="margin-top:0">Çift Puan</div>
+          <div class="d">Cevabı göndermeden önce jokere dokunun, cevabınızı gönderin.</div>
+          <div class="res"><div>Doğru <span class="score plus">+20</span></div><div>Yanlış <span class="score zeroc">0</span></div></div></div></div>
+      </div></div>
+      <p class="lead" style="font-size:3.6em;max-width:none">Jokerler <b style="color:var(--gold2)">cevap gönderilmeden önce</b> seçilir · Bir soruda tek joker · Onaylanan joker geri alınamaz</p>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>05 · Joker Hakları</b><span>KART 8 / 12</span></div>
+    <p class="say">Her takımın iki jokeri var ve bu haklar her yeni turda yenileniyor. Çifte Cevap jokeri yalnızca şıklı sorularda: önce jokere dokunuyorsunuz, iki cevap işaretleyip gönderiyorsunuz. Biri doğruysa on puan, ikisi de yanlışsa eksi on puan. Çift Puan jokerinde ise cevabınız doğruysa yirmi puan alıyorsunuz; yanlışsa sıfır, yani puan kaybı yok. Unutmayın: joker, cevabı göndermeden önce seçilmeli.</p>
+    <ul><li>Bir takım aynı soruda yalnız bir joker kullanabilir; joker yalnız süre işlerken kullanılır.</li><li>Jokerli soruda cevap gönderilmezse yanlış sayılır.</li><li>Joker kullanılınca ekranda kısa bir tanıtım olur; süre herkes için birkaç saniye durur.</li></ul>
+  </div>
+</section>
+
+<!-- 9 · Risk -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/arena.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">06</span>Yalnız Büyük Final'de</div>
+      <h1><em>Risk Jokeri</em></h1>
+      <div class="grow" style="gap:7em">
+        <img src="../../assets/joker/joker-risk.svg" alt="" style="width:26em;height:26em;flex:none">
+        <div>
+          <p class="lead" style="color:var(--cream);margin-bottom:.8em">Bir soru için kaç puan riske atacağınızı seçin:</p>
+          <div class="chips"><div class="chip"><b>5</b><span>puan</span></div><div class="chip"><b>10</b><span>puan</span></div><div class="chip"><b>15</b><span>puan</span></div></div>
+          <div class="res" style="margin-top:2.4em"><div style="font-size:3.6em">Doğru: <span class="score plus">kazanırsınız</span></div><div style="font-size:3.6em">Yanlış: <span class="score minus">kaybedersiniz</span></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>06 · Finale Özel: Risk Jokeri</b><span>KART 9 / 12</span></div>
+    <p class="say">Büyük Final'e özel bir jokerimiz daha var: Risk Jokeri. Finalde bir soru için beş, on ya da on beş puanı riske atmayı seçebilirsiniz. Cevabınız doğruysa seçtiğiniz puanı kazanıyorsunuz, yanlışsa aynı puanı kaybediyorsunuz. Risk Jokeri finalde yalnızca bir kez kullanılabiliyor.</p>
+    <ul><li>Finalde Çifte Cevap ve Çift Puan da kullanılabilir; bir soruda yine tek joker.</li><li>Risk kaybıyla puan sıfırın altına inebilir.</li></ul>
+  </div>
+</section>
+
+<!-- 10 · Eşitlik -->
+<section class="s">
+  <div class="card" style="background-image:url(../../assets/img/kale.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">07</span>Eşitlik durumu</div>
+      <h1>Puanlar eşitse: <em>yedek sorular</em></h1>
+      <div class="grow"><div class="row">
+        <div class="tile"><div class="t" style="margin-top:0">Ne zaman?</div><div class="d">Eşitlik, <b>üst tura yükselmeyi</b> ya da <b>şampiyonluğu</b> etkiliyorsa.</div></div>
+        <div class="tile"><div class="t" style="margin-top:0">Kimler?</div><div class="d">Yalnız <b>eşit puanlı takımlar</b> yedek tahmin sorusunu yanıtlar. En yakın tahmin kazanır.</div></div>
+        <div class="tile"><div class="t" style="margin-top:0">Ne kadar?</div><div class="d"><b>Eşitlik bozulana kadar</b> yedek sorularla devam edilir.</div></div>
+      </div></div>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>07 · Eşitlik Durumu</b><span>KART 10 / 12</span></div>
+    <p class="say">Puanlar eşit olursa ne olacak? Eşitlik üst tura yükselmeyi ya da şampiyonluğu etkiliyorsa yedek sorulara geçiyoruz. Yedek soruları yalnızca eşit puanlı takımlar yanıtlıyor ve gerçek değere en yakın tahmini yapan takım öne geçiyor. Eşitlik bozulana kadar yedek sorularla devam ediyoruz.</p>
+    <ul><li>Yedek sorular puan değiştirmez, yalnız sıralamayı belirler; joker kullanılamaz.</li></ul>
+  </div>
+</section>
+
+<!-- 11 · Kural 08 -->
+<section class="s">
+  <div class="card danger" style="background-image:url(../../assets/img/arena.webp)"><div class="frame"></div>
+    <div class="in">
+      <div class="kick"><span class="num">08</span>Önemli yarışma kuralı</div>
+      <h1>Yarışma ekranından <em style="color:#ffb3a8">ayrılmayın!</em></h1>
+      <div class="grow"><div class="flow">
+        <div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#e3b95b" stroke-width="3.5"><rect x="18" y="4" width="28" height="56" rx="5"/><path d="M28 52h8"/><path d="M8 26l8 6-8 6M56 26l-8 6 8 6"/></svg>
+          <div class="t">Başka uygulama, sekme ya da ekran</div><div class="d">Yarışma sırasında geçmek yasaktır.</div></div>
+        <div class="arrow">›</div>
+        <div class="tile"><svg viewBox="0 0 64 64" fill="none" stroke="#e3b95b" stroke-width="3.5"><path d="M4 32s10-18 28-18 28 18 28 18-10 18-28 18S4 32 4 32z"/><circle cx="32" cy="32" r="8"/></svg>
+          <div class="t">Sistem algılar</div><div class="d">Ekran değişikliği yönetime bildirilir.</div></div>
+        <div class="arrow">›</div>
+        <div class="tile red"><svg viewBox="0 0 64 64" fill="none" stroke="#e0604f" stroke-width="4"><circle cx="32" cy="32" r="26"/><path d="M14 14l36 36"/></svg>
+          <div class="t">Takım elenir</div><div class="d">O sorudan ve sonraki turlardan puan alamaz.</div></div>
+      </div></div>
+      <p class="lead" style="font-size:3.6em;max-width:none">Kaptanlar: ekranı açık tutun · doğru takım hesabında olduğunuzu kontrol edin · cevabı 45 saniye dolmadan gönderin</p>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>08 · Önemli Yarışma Kuralları</b><span>KART 11 / 12</span></div>
+    <p class="say">Ve en önemli kural: yarışma sırasında telefonda başka bir uygulamaya, sekmeye ya da ekrana geçmek yasak. Sistem ekran değişikliğini algılıyor ve yönetime bildiriyor; böyle bir durumda takım eleniyor. Kaptanlar, lütfen yarışma ekranını açık tutun, doğru takım hesabında olduğunuzu kontrol edin ve cevaplarınızı kırk beş saniye dolmadan gönderin.</p>
+    <p class="tip">Sunucuya not: Sistem ekran değişikliğini panelde uyarı olarak gösterir; takımı elemek için “Kural İhlali: Takımı Ele” düğmesine yönetici basar. Kilit ekranı ya da gelen arama gibi durumlarda son karar yönetimindir.</p>
+  </div>
+</section>
+
+<!-- 12 · Kapanış -->
+<section class="s">
+  <div class="card dim" style="background-image:url(../../assets/img/arena.webp)"><div class="frame"></div>
+    <div class="in" style="justify-content:center;align-items:center;text-align:center">
+      <div class="kick">Hazır mısınız?</div>
+      <h1 style="font-size:7.6em;margin-top:.5em">Orman Geçidi'ni aş<br><em>Kadim Kale'yi fethet</em><br>Kaplan Arenası'nda şampiyon ol!</h1>
+      <p class="lead" style="margin-top:.8em">Bütün takımlara başarılar.</p>
+    </div>
+  </div>
+  <div class="notes"><div class="h"><b>Kapanış</b><span>KART 12 / 12</span></div>
+    <p class="say">Kurallar bu kadar! Orman Geçidi'ni aşın, Kadim Kale'yi fethedin ve Kaplan Arenası'nda şampiyon olun. Bütün takımlara başarılar diliyoruz. Kaptanlar, telefonlarınız hazırsa yolculuk başlıyor!</p>
+  </div>
+</section>
+
+</div>
+<div class="dots" id="dots"></div>
+<div class="hint">→ ileri · ← geri · F tam ekran</div>
+<script>
+(function () {
+  var mode = (location.hash || '').replace('#', '');
+  if (mode === 'sunucu' || mode === 'ekran') { document.body.classList.add(mode); return; }
+  document.body.classList.add('sunucu');   // tarayıcıdan yazdırılırsa sunucu kartları basılır
+  var S = [].slice.call(document.querySelectorAll('.s')), dots = document.getElementById('dots'), i = 0;
+  S.forEach(function (_, k) { var d = document.createElement('i'); d.onclick = function () { go(k); }; dots.appendChild(d); });
+  function go(k) {
+    i = Math.max(0, Math.min(S.length - 1, k));
+    S.forEach(function (s, n) { s.classList.toggle('on', n === i); });
+    [].forEach.call(dots.children, function (d, n) { d.classList.toggle('on', n === i); });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) >= 0) { e.preventDefault(); go(i + 1); }
+    else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) >= 0) { e.preventDefault(); go(i - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(S.length - 1);
+    else if (e.key === 'f' || e.key === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen();
+    }
+  });
+  document.getElementById('deck').addEventListener('click', function (e) { go(e.clientX > innerWidth / 2 ? i + 1 : i - 1); });
+  go(/^\d+$/.test(mode) ? +mode - 1 : 0);   // #5 → 5. karttan başla
+})();
+</script>
+</body>
+</html>
